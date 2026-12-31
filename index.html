@@ -241,7 +241,7 @@
   .mode-btn:disabled { cursor: not-allowed; opacity: .58; }
   .mode-btn.is-active:disabled { opacity: .82; }
   .mode-btn:focus-visible { outline: 3px solid #ffe15a; outline-offset: 2px; }
-  .action-group { display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex: 1 1 auto; }
+  .action-group { display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1 1 auto; }
 
   .btn {
     display: inline-flex;
@@ -732,10 +732,10 @@
     letter-spacing: .5px;
     color: #2d642d;
   }
-  .welcome-lead { max-width: 370px; margin: 0 auto 10px; font-size: 14px; font-weight: 600; line-height: 1.55; color: #536b48; }
+  .welcome-lead { max-width: 370px; margin: 0 auto 7px; font-size: 14px; font-weight: 600; line-height: 1.55; color: #536b48; }
   .keep-together { white-space: nowrap; }
   .welcome-lead strong { padding: 0 2px; color: #d96d16; background: linear-gradient(transparent 62%, #ffe38a 62%); }
-  .rule-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+  .rule-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 8px; }
   .chip {
     display: inline-flex;
     align-items: center;
@@ -748,15 +748,15 @@
   .chip-good { color: #20793f; background: #e9f9ec; border-color: #9fd9ad; }
   .chip-bad { color: #b8412f; background: #fff0ed; border-color: #f2b3a8; }
   .chip-warn { color: #9a5a08; background: #fff5d6; border-color: #f0cd7a; }
-  .welcome-foot { margin: 9px 0 0; font-size: 11.5px; font-weight: 600; color: #7b8a70; }
+  .welcome-foot { margin: 7px 0 0; font-size: 11.5px; font-weight: 600; color: #7b8a70; }
   .welcome-foot b { color: #d87a1a; }
   .welcome-options {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
     max-width: 400px;
-    margin: 0 auto 11px;
-    padding: 8px 10px 9px;
+    margin: 0 auto 9px;
+    padding: 7px 10px 8px;
     background: rgba(237,246,229,.8);
     border: 1.5px solid #c7e0b5;
     border-radius: 16px;
@@ -791,6 +791,25 @@
   .unit-chip:focus-visible { outline: 3px solid #ffe15a; outline-offset: 2px; }
   .unit-count { font-size: 11.5px; font-weight: 800; color: #5d7650; white-space: nowrap; }
   .unit-count.is-warning { color: #c2412c; }
+  /* 身份下拉：跟开始页其他控件同一套圆角 */
+  .option-row-student { justify-content: center; }
+  .student-select {
+    min-height: 32px;
+    max-width: 216px;
+    padding: 4px 12px;
+    font-family: var(--font-cn);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #45673b;
+    text-align: center;
+    text-align-last: center;
+    background: #fffdf6;
+    border: 1.5px solid #b9d8a7;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .student-select:focus-visible { outline: 3px solid #ffe15a; outline-offset: 2px; }
+  .student-select.is-warning { background: #fff2ec; border-color: #e2724a; color: #b8412f; }
   .welcome-seg { flex: 0 1 auto; }
   .mode-seg { flex: 0 1 auto; }
   .pause-card { width: min(340px, 100%); padding: 20px 22px 18px; }
@@ -1040,6 +1059,7 @@
     .welcome-options { gap: 5px; margin-bottom: 8px; padding: 6px 8px 7px; border-radius: 14px; }
     .option-row-unit { gap: 4px; }
     .option-label { font-size: 11.5px; }
+    .student-select { min-height: 30px; max-width: 196px; padding: 3px 10px; font-size: 11.5px; }
     .unit-chips { gap: 3px; }
     .unit-chip { min-height: 26px; padding: 2px 8px; font-size: 11.5px; }
     .unit-count { font-size: 11px; }
@@ -1135,15 +1155,7 @@
         </div>
       </header>
 
-      <section class="controls" aria-label="游戏设置">
-        <div class="control-group">
-          <span class="control-label" id="diffLabel">🎚️ 难度</span>
-          <div class="segmented" role="group" aria-labelledby="diffLabel">
-            <button type="button" class="diff-btn is-active" data-diff="easy" aria-pressed="true" title="每组随机找 1-2 处错配，每组 20 秒，适合第一次玩">🐢 简单</button>
-            <button type="button" class="diff-btn" data-diff="medium" aria-pressed="false" title="每组随机找 2-3 处错配，每组 15 秒，推荐">🐰 中等</button>
-            <button type="button" class="diff-btn" data-diff="hard" aria-pressed="false" title="每组随机找 2-4 处错配，每组 12 秒，挑战一下">🐆 困难</button>
-          </div>
-        </div>
+      <section class="controls" aria-label="游戏操作">
         <div class="action-group">
           <button type="button" class="btn btn-primary" id="startBtn">▶ 开始游戏</button>
           <button type="button" class="btn btn-ghost" id="pauseBtn" disabled>⏸ 暂停</button>
@@ -1153,7 +1165,7 @@
       </section>
 
       <div class="status-strip">
-        <p class="hint" id="hintText"><span aria-hidden="true">👀</span> 点地鼠收进洞里，选好后点“提交”；选错的会再冒出来！</p>
+        <p class="hint" id="hintText"><span aria-hidden="true">👀</span> 点地鼠收进洞里，选好后点“提交”；点错了再点一下就能取消。</p>
         <div class="speed-box" id="speedBox" role="group" aria-label="本组进度">
           <div class="speed-row">
             <span class="speed-level" id="levelText">第 1 组</span>
@@ -1180,6 +1192,10 @@
               <span class="chip chip-warn">⌛ 漏点 -5 分</span>
             </div>
             <div class="welcome-options">
+              <div class="option-row option-row-student">
+                <span class="option-label" id="studentLabel">🙋 我的名字</span>
+                <select id="studentSelect" class="student-select" aria-labelledby="studentLabel" title="选自己的学号和名字，错题和成绩会记给老师"></select>
+              </div>
               <div class="option-row">
                 <span class="option-label" id="modeLabel">🎯 玩法</span>
                 <div class="segmented mode-seg" role="group" aria-labelledby="modeLabel">
@@ -1397,6 +1413,23 @@
   const BEST_KEY = 'wordMoleJijiaoBest_v1';
   const WRONG_KEY = 'wordMoleJijiaoWrongBook_v1';
 
+  /* ---------- QuickForm 上报 ---------- */
+  const QUICKFORM_API = 'https://quickform.cn/api/1l4k31fzjw';
+  const STUDENT_KEY = 'wordMoleJijiaoStudent_v1';
+  const UPLOAD_GAP_MS = 150;   // 逐条错开，别把后台一次打满
+
+  /* 29 人拼音序，编号就是学号；后台只记 sid学号-名字后两字，不存全名 */
+  const STUDENTS = [
+    '郭津杭', '李思蕊', '刘承晔', '刘恩山', '刘翰璋', '刘昊哲', '刘铭浩', '刘依牧', '刘怡甯', '刘羽默',
+    '刘振凯', '刘子霖', '刘梓颖桦', '王溪芮', '许钰涵', '杨淇淋', '杨熙硕', '杨惜雅', '张晨旭', '张美兰',
+    '张恬伊', '张熙若霖', '张栩飒', '张钰澍', '张悦晴', '张运达', '张泽航', '张梓栋', '张梓濠'
+  ].map((name, i) => ({
+    num: i + 1,
+    name,
+    label: `${String(i + 1).padStart(2, '0')} ${name}`,
+    sid: `sid${i + 1}-${name.slice(-2)}`
+  }));
+
   /* 三个难度：快速挑战时错配数随机、限时 20/15/12 秒；单元检测时每轮 3-4 处错配、限时 25/20/15 秒 */
   const DIFFICULTIES = {
     easy:   { label: '简单', minMismatches: 1, maxMismatches: 2, roundSeconds: 20, testSeconds: 25 },
@@ -1474,6 +1507,7 @@
   const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
   const unitChips = Array.from(document.querySelectorAll('.unit-chip'));
   const unitCount = $('unitCount');
+  const studentSelect = $('studentSelect');
 
   board.innerHTML = Array.from({ length: HOLE_COUNT }, (_, i) => HOLE_TEMPLATE(i)).join('');
   const holeEls = Array.from(board.querySelectorAll('.hole'));
@@ -1513,7 +1547,11 @@
     lastRoundTick: -1,
     lastSec: -1,
     soundOn: true,
-    best: 0
+    best: 0,
+    session: '',             // 本局上报用的会话号
+    studentId: '',           // 选中的学号标识，如 sid4；后台上报只带这个
+    wrongEvents: [],         // 本局逐词记账：{ round, en, zh, result }
+    uploaded: false          // 本局数据是否已经上报，避免重复提交
   };
 
   const slots = Array.from({ length: HOLE_COUNT }, (_, index) => ({
@@ -1566,6 +1604,100 @@
   }
   function saveWrongBook() {
     try { localStorage.setItem(WRONG_KEY, JSON.stringify(wrongBook)); } catch (err) { /* 隐私模式下忽略 */ }
+  }
+
+  /* ---------- 身份与上报（QuickForm） ---------- */
+  function readStudentId() {
+    try { return localStorage.getItem(STUDENT_KEY) || ''; } catch (err) { return ''; }
+  }
+  function saveStudentId(id) {
+    try { localStorage.setItem(STUDENT_KEY, id); } catch (err) { /* 隐私模式下忽略 */ }
+  }
+  function newSessionId() {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  }
+  function nowText() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+  function unitsLabel() {
+    return state.units.length === 6 ? '全册' : state.units.map((u) => `U${u}`).join(',');
+  }
+  /* 每一行都带同一套键，后台才会自动建列 */
+  function baseRow(recordType) {
+    return {
+      student: state.studentId,
+      recordType,
+      unit: unitsLabel(),
+      mode: state.playMode === 'test' ? '单元检测' : '60秒挑战',
+      difficulty: DIFFICULTIES[state.difficulty].label,
+      session: state.session || '',
+      round: '',
+      word: '',
+      meaning: '',
+      result: '',
+      total: '',
+      right: '',
+      wrong: '',
+      missed: '',
+      score: '',
+      rounds: '',
+      cleared: '',
+      duration: '',
+      wrongWords: '',
+      source: '单词打地鼠',
+      time: nowText()
+    };
+  }
+  function postRow(row) {
+    try {
+      fetch(QUICKFORM_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(row),
+        keepalive: true
+      }).catch(() => { /* 断网/离线就静默失败，不影响玩 */ });
+    } catch (err) { /* 同上 */ }
+  }
+  function uploadRows(rows) {
+    rows.forEach((row, i) => window.setTimeout(() => postRow(row), i * UPLOAD_GAP_MS));
+  }
+  /* 一局结束：先把逐词错题逐条发，再发一条本局汇总 */
+  function uploadSession() {
+    if (state.uploaded || !state.studentId) return;
+    state.uploaded = true;
+    if (!state.session) state.session = newSessionId();
+    const rows = [];
+    state.wrongEvents.forEach((ev) => {
+      rows.push(Object.assign(baseRow('错题'), {
+        round: ev.round,
+        word: ev.en,
+        meaning: ev.zh,
+        result: ev.result
+      }));
+    });
+    rows.push(Object.assign(baseRow('局汇总'), {
+      total: state.playMode === 'test' ? state.testWords.length : state.roundSize,
+      right: state.right,
+      wrong: state.wrong,
+      missed: state.missed,
+      score: state.score,
+      rounds: state.totalRounds || state.roundNo,
+      cleared: state.clearedRounds,
+      duration: Math.max(0, Math.round(state.gameNow / 1000)),
+      wrongWords: state.gameWrong.map((w) => w.en).join(', ')
+    }));
+    uploadRows(rows);
+  }
+  function populateStudentSelect() {
+    const stored = readStudentId();
+    state.studentId = STUDENTS.some((s) => s.sid === stored) ? stored : '';
+    studentSelect.innerHTML = ['<option value="">请选择我的名字</option>']
+      .concat(STUDENTS.map((s) => `<option value="${s.sid}">${s.label}</option>`))
+      .join('');
+    studentSelect.value = state.studentId;
+    studentSelect.classList.toggle('is-warning', !state.studentId);
   }
   function activeBank() {
     return wordBank.filter((word) => state.units.includes(word.unit));
@@ -1933,7 +2065,25 @@
     hole.classList.remove('is-up');
     hole.classList.add('is-selected');
     r.mark.textContent = '选';
-    hole.setAttribute('aria-label', `已收进洞里：中文「${slot.data.zh}」，英文「${slot.data.en}」`);
+    hole.setAttribute('aria-label', `已收进洞里：中文「${slot.data.zh}」，英文「${slot.data.en}」，再点一下可以放回去`);
+    updateRoundUI(false);
+    updateSubmitUI();
+    sfx.click();
+  }
+
+  /* 点错手也能反悔：提交前再点一下已选中的地鼠就放回洞里 */
+  function deselectMole(slot) {
+    if (!slot.selected || state.roundSubmitted) return;
+    slot.selected = false;
+    slot.phase = 'up';
+    const hole = holeEls[slot.index];
+    const r = holeRefs[slot.index];
+    hole.classList.remove('is-selected');
+    hole.style.setProperty('--reveal-delay', '0ms');
+    void hole.offsetWidth;
+    hole.classList.add('is-up');
+    r.mark.textContent = '';
+    hole.setAttribute('aria-label', `地鼠：中文「${slot.data.zh}」，英文「${slot.data.en}」`);
     updateRoundUI(false);
     updateSubmitUI();
     sfx.click();
@@ -1947,15 +2097,8 @@
       : state.timeLeft <= FINAL_REVIEW_MS;
     state.lastRoundAuto = Boolean(auto);
 
-    // 到规定时间仍未提交：这一组所有单词全部记入错题本
-    if (auto) {
-      for (const slot of slots) {
-        if (!slot.data) continue;
-        recordWrong({ en: slot.data.en, zh: slot.data.correctZh, unit: slot.data.unit });
-        markWord(slot.data, true);
-      }
-    }
-
+    // 超时自动收卷也走下面同一套逐格结算：只有点错的配对和漏掉的错配才记账，
+    // 本来就是正确配对的地鼠不会被算成错题
     let gotRight = 0;
     let gotWrong = 0;
     let gotMissed = 0;
@@ -1991,9 +2134,10 @@
           hole.classList.add('is-wrong');
           r.mark.textContent = '✗';
           r.emoji.textContent = '🐹';
-          hole.setAttribute('aria-label', `选错了！${slot.data.zh} 和 ${slot.data.en} 意思一样，再冒出来啦，扣 ${WRONG_PENALTY} 分`);
+          hole.setAttribute('aria-label', `选错了！${slot.data.zh} 和 ${slot.data.en} 意思一样，扣 ${WRONG_PENALTY} 分`);
           spawnScoreFx(slot.index, `-${WRONG_PENALTY}`, true);
-          if (!auto) recordWrong({ en: slot.data.en, zh: slot.data.correctZh, unit: slot.data.unit });
+          recordWrong({ en: slot.data.en, zh: slot.data.correctZh, unit: slot.data.unit });
+          state.wrongEvents.push({ round: state.roundNo, en: slot.data.en, zh: slot.data.correctZh, result: '点错' });
           markWord(slot.data, true);
         }
       } else if (isTarget) {
@@ -2004,7 +2148,8 @@
         r.mark.textContent = '漏';
         hole.setAttribute('aria-label', `漏掉了！${slot.data.zh} 和 ${slot.data.en} 对不上，扣 ${MISS_PENALTY} 分`);
         spawnScoreFx(slot.index, `-${MISS_PENALTY}`, true);
-        if (!auto) recordWrong({ en: slot.data.en, zh: slot.data.correctZh, unit: slot.data.unit });
+        recordWrong({ en: slot.data.en, zh: slot.data.correctZh, unit: slot.data.unit });
+        state.wrongEvents.push({ round: state.roundNo, en: slot.data.en, zh: slot.data.correctZh, result: auto ? '超时漏点' : '漏点' });
         markWord(slot.data, true);
       }
     }
@@ -2044,7 +2189,12 @@
   function onHoleActivate(index) {
     if (state.mode !== 'playing' || state.timeLeft <= 0 || state.roundSubmitted) return;
     const slot = slots[index];
-    if (!slot || slot.phase !== 'up' || !slot.data || slot.selected) return;
+    if (!slot || !slot.data) return;
+    if (slot.selected) {
+      deselectMole(slot);
+      return;
+    }
+    if (slot.phase !== 'up') return;
     selectMole(slot);
   }
 
@@ -2130,11 +2280,10 @@
       levelText.textContent = roundTag;
       stayText.textContent = '本组已提交';
       const autoNote = state.lastRoundAuto;
-      nextLevelText.textContent = autoNote ? '超时·已入错题本' : (state.finalRound ? '看明白再看成绩' : '看明白再下一组');
+      nextLevelText.textContent = autoNote ? '超时·已自动提交' : (state.finalRound ? '看明白再看成绩' : '看明白再下一组');
       speedFill.style.width = '0%';
-      const size = state.roundSize || HOLE_COUNT;
       speedBox.setAttribute('aria-label', autoNote
-        ? `${roundTag}超时未提交，本组 ${size} 个词已放入错题本，看明白后${state.finalRound ? '查看成绩' : '进入下一组'}`
+        ? `${roundTag}超时自动提交，点错和漏掉的错配已记入错题本，看明白后${state.finalRound ? '查看成绩' : '进入下一组'}`
         : (state.finalRound ? `${roundTag}已提交，看明白后查看成绩` : `${roundTag}已提交，看明白后进入下一组`));
     } else {
       levelText.textContent = roundTag;
@@ -2202,9 +2351,11 @@
       ? `已选 ${bank.length} 词 · ${estimateRounds()} 组`
       : (ok ? `已选 ${bank.length} 词` : `已选 ${bank.length} 词 · 需至少 9 词`);
     unitCount.classList.toggle('is-warning', !ok);
+    const canGo = ok && Boolean(state.studentId);
+    studentSelect.classList.toggle('is-warning', !state.studentId);
     if (idle) {
-      startBtn.disabled = !ok;
-      overlayStartBtn.disabled = !ok;
+      startBtn.disabled = !canGo;
+      overlayStartBtn.disabled = !canGo;
     } else {
       startBtn.disabled = false;
       overlayStartBtn.disabled = false;
@@ -2408,6 +2559,14 @@
 
   /* ---------- 游戏流程 ---------- */
   function startGame() {
+    if (!state.studentId) {
+      showToast('请先在“我的名字”里选自己，成绩才会记给老师', 2200);
+      studentSelect.classList.add('is-warning');
+      studentSelect.focus({ preventScroll: true });
+      return;
+    }
+    // 玩到一半点“重新开始”，先把手里这一局的账报上去
+    if (state.mode !== 'idle' && !state.uploaded) uploadSession();
     if (!canStart()) {
       showToast(state.playMode === 'test' ? '请先选择要检测的单元' : '至少需要 9 个不同单词，请再选一个单元', 1800);
       return;
@@ -2447,7 +2606,9 @@
     state.gameWrong = [];
     state.lastRoundTick = -1;
     state.lastSec = -1;
-
+    state.session = newSessionId();
+    state.wrongEvents = [];
+    state.uploaded = false;
     scoreEl.classList.remove('bump');
     updateScore(false);
     updateTime(true);
@@ -2492,6 +2653,7 @@
     hideToast();
     updateControls();
     sfx.over();
+    uploadSession();   // 一局结束：逐词错题 + 本局汇总一起报给老师
     resultTimer = window.setTimeout(() => {
       resultTimer = 0;
       if (state.mode === 'over') showResult();
@@ -2531,6 +2693,9 @@
     state.wordStats = {};
     state.lastRoundTick = -1;
     state.lastSec = -1;
+    state.session = '';
+    state.wrongEvents = [];
+    state.uploaded = true;   // 回到首屏不再补报，避免重复
 
     startOverlay.hidden = false;
     scoreEl.classList.remove('bump');
@@ -2620,6 +2785,15 @@
     btn.addEventListener('click', () => selectPlayMode(btn.dataset.mode));
   });
 
+  studentSelect.addEventListener('change', () => {
+    state.studentId = studentSelect.value || '';
+    saveStudentId(state.studentId);
+    studentSelect.classList.toggle('is-warning', !state.studentId);
+    updateUnitUI();
+    sfx.unlock();
+    sfx.click();
+  });
+
   resultWrongBtn.addEventListener('click', openWrongModal);
   wrongCloseBtn.addEventListener('click', closeWrongModal);
   wrongClearBtn.addEventListener('click', () => {
@@ -2705,6 +2879,7 @@
   /* ---------- 初始化 ---------- */
   state.best = readBest();
   wrongBook = readWrongBook();
+  populateStudentSelect();
   updateModeUI();
   updateSoundBtn();
   updateDiffButtons();
@@ -2718,3 +2893,4 @@
 </script>
 </body>
 </html>
+
