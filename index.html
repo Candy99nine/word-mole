@@ -791,8 +791,15 @@
   .unit-chip:focus-visible { outline: 3px solid #ffe15a; outline-offset: 2px; }
   .unit-count { font-size: 11.5px; font-weight: 800; color: #5d7650; white-space: nowrap; }
   .unit-count.is-warning { color: #c2412c; }
-  /* 身份下拉：跟开始页其他控件同一套圆角 */
-  .option-row-student { justify-content: center; }
+  /* 身份下拉：放在顶栏，开局前只显示它，开局后只显示操作按钮 */
+  .identity-group { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 auto; }
+  .controls.is-idle .identity-group { display: flex; }
+  /* 开局前只藏掉与下方重复的开始/暂停/提交，音效开关随时可用，留在一行右侧 */
+  .controls.is-idle .action-group { flex: 0 0 auto; }
+  .controls.is-idle .action-group .btn-primary,
+  .controls.is-idle .action-group .btn-ghost,
+  .controls.is-idle .action-group .btn-submit { display: none; }
+  .controls:not(.is-idle) .identity-group { display: none; }
   .student-select {
     min-height: 32px;
     max-width: 216px;
@@ -1059,7 +1066,8 @@
     .welcome-options { gap: 5px; margin-bottom: 8px; padding: 6px 8px 7px; border-radius: 14px; }
     .option-row-unit { gap: 4px; }
     .option-label { font-size: 11.5px; }
-    .student-select { min-height: 30px; max-width: 196px; padding: 3px 10px; font-size: 11.5px; }
+    .student-select { min-height: 38px; max-width: none; flex: 1 1 180px; padding: 5px 12px; font-size: 13px; }
+    .identity-group { gap: 6px; }
     .unit-chips { gap: 3px; }
     .unit-chip { min-height: 26px; padding: 2px 8px; font-size: 11.5px; }
     .unit-count { font-size: 11px; }
@@ -1155,7 +1163,11 @@
         </div>
       </header>
 
-      <section class="controls" aria-label="游戏操作">
+      <section class="controls is-idle" aria-label="身份与游戏操作">
+        <div class="identity-group">
+          <span class="control-label" id="studentLabel">🙋 我的名字</span>
+          <select id="studentSelect" class="student-select" aria-labelledby="studentLabel" title="选自己的学号和名字，错题和成绩会记给老师"></select>
+        </div>
         <div class="action-group">
           <button type="button" class="btn btn-primary" id="startBtn">▶ 开始游戏</button>
           <button type="button" class="btn btn-ghost" id="pauseBtn" disabled>⏸ 暂停</button>
@@ -1192,10 +1204,6 @@
               <span class="chip chip-warn">⌛ 漏点 -5 分</span>
             </div>
             <div class="welcome-options">
-              <div class="option-row option-row-student">
-                <span class="option-label" id="studentLabel">🙋 我的名字</span>
-                <select id="studentSelect" class="student-select" aria-labelledby="studentLabel" title="选自己的学号和名字，错题和成绩会记给老师"></select>
-              </div>
               <div class="option-row">
                 <span class="option-label" id="modeLabel">🎯 玩法</span>
                 <div class="segmented mode-seg" role="group" aria-labelledby="modeLabel">
@@ -1417,6 +1425,7 @@
   const QUICKFORM_API = 'https://quickform.cn/api/1l4k31fzjw';
   const STUDENT_KEY = 'wordMoleJijiaoStudent_v1';
   const UPLOAD_GAP_MS = 150;   // 逐条错开，别把后台一次打满
+  const MIN_UPLOAD_SEC = 5;    // 开局不足 5 秒、又一局都没答过的，不算数不上报
 
   /* 29 人拼音序，编号就是学号；后台只记 sid学号-名字后两字，不存全名 */
   const STUDENTS = [
@@ -1508,6 +1517,7 @@
   const unitChips = Array.from(document.querySelectorAll('.unit-chip'));
   const unitCount = $('unitCount');
   const studentSelect = $('studentSelect');
+  const controlsEl = document.querySelector('.controls');
 
   board.innerHTML = Array.from({ length: HOLE_COUNT }, (_, i) => HOLE_TEMPLATE(i)).join('');
   const holeEls = Array.from(board.querySelectorAll('.hole'));
@@ -1549,6 +1559,7 @@
     soundOn: true,
     best: 0,
     session: '',             // 本局上报用的会话号
+    answeredRounds: 0,       // 本局已提交过多少组，0 表示压根没答（不上报）
     studentId: '',           // 选中的学号标识，如 sid4；后台上报只带这个
     wrongEvents: [],         // 本局逐词记账：{ round, en, zh, result }
     uploaded: false          // 本局数据是否已经上报，避免重复提交
@@ -1663,9 +1674,15 @@
   function uploadRows(rows) {
     rows.forEach((row, i) => window.setTimeout(() => postRow(row), i * UPLOAD_GAP_MS));
   }
-  /* 一局结束：先把逐词错题逐条发，再发一条本局汇总 */
+  /* 一局结束：先把逐词错题逐条发，再发一条本局汇总。
+     空局不上报：一局都没答过、或开局不到 5 秒就退出的，后台不留垃圾行。 */
+  function sessionWorthUploading() {
+    if (state.answeredRounds <= 0) return false;
+    return Math.round(state.gameNow / 1000) >= MIN_UPLOAD_SEC;
+  }
   function uploadSession() {
     if (state.uploaded || !state.studentId) return;
+    if (!sessionWorthUploading()) return;
     state.uploaded = true;
     if (!state.session) state.session = newSessionId();
     const rows = [];
@@ -2092,6 +2109,7 @@
   function submitRound(auto) {
     if (state.roundSubmitted || state.mode !== 'playing') return;
     state.roundSubmitted = true;
+    state.answeredRounds += 1;   // 只要答过一组，中途重开也会把这局发出去
     state.finalRound = state.playMode === 'test'
       ? state.planIndex >= state.totalRounds - 1
       : state.timeLeft <= FINAL_REVIEW_MS;
@@ -2305,6 +2323,9 @@
     const playing = state.mode === 'playing';
     const paused = state.mode === 'paused';
     const over = state.mode === 'over';
+
+    // 顶栏一排两用：开局前只放「我的名字」，开局后换成操作按钮（开始游戏在开始页有，不重复）
+    controlsEl.classList.toggle('is-idle', idle);
 
     pauseBtn.disabled = !(playing || paused);
     pauseBtn.textContent = paused ? '▶ 继续' : '⏸ 暂停';
@@ -2608,6 +2629,7 @@
     state.lastSec = -1;
     state.session = newSessionId();
     state.wrongEvents = [];
+    state.answeredRounds = 0;
     state.uploaded = false;
     scoreEl.classList.remove('bump');
     updateScore(false);
@@ -2695,6 +2717,7 @@
     state.lastSec = -1;
     state.session = '';
     state.wrongEvents = [];
+    state.answeredRounds = 0;
     state.uploaded = true;   // 回到首屏不再补报，避免重复
 
     startOverlay.hidden = false;
@@ -2893,4 +2916,5 @@
 </script>
 </body>
 </html>
+
 
