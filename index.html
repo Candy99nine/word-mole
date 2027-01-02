@@ -792,28 +792,36 @@
   .unit-count { font-size: 11.5px; font-weight: 800; color: #5d7650; white-space: nowrap; }
   .unit-count.is-warning { color: #c2412c; }
   /* 身份下拉：放在顶栏，开局前只显示它，开局后只显示操作按钮 */
-  .identity-group { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 auto; }
-  .controls.is-idle .identity-group { display: flex; }
   /* 开局前只藏掉与下方重复的开始/暂停/提交，音效开关随时可用，留在一行右侧 */
   .controls.is-idle .action-group { flex: 0 0 auto; }
   .controls.is-idle .action-group .btn-primary,
   .controls.is-idle .action-group .btn-ghost,
   .controls.is-idle .action-group .btn-submit { display: none; }
-  .controls:not(.is-idle) .identity-group { display: none; }
+  .option-row-student { flex-direction: column; gap: 5px; }
+  .student-head { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .student-hint { font-size: 11.5px; font-weight: 700; color: #6b8260; white-space: nowrap; }
   .student-select {
-    min-height: 32px;
-    max-width: 216px;
-    padding: 4px 12px;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    max-width: 320px;
+    min-height: 40px;
+    padding: 7px 36px 7px 12px;
     font-family: var(--font-cn);
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 800;
     color: #45673b;
     text-align: center;
     text-align-last: center;
-    background: #fffdf6;
+    background-color: #fffdf6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2345673b' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
     border: 1.5px solid #b9d8a7;
-    border-radius: 999px;
+    border-radius: 12px;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   .student-select:focus-visible { outline: 3px solid #ffe15a; outline-offset: 2px; }
   .student-select.is-warning { background: #fff2ec; border-color: #e2724a; color: #b8412f; }
@@ -1066,8 +1074,8 @@
     .welcome-options { gap: 5px; margin-bottom: 8px; padding: 6px 8px 7px; border-radius: 14px; }
     .option-row-unit { gap: 4px; }
     .option-label { font-size: 11.5px; }
-    .student-select { min-height: 38px; max-width: none; flex: 1 1 180px; padding: 5px 12px; font-size: 13px; }
-    .identity-group { gap: 6px; }
+    .student-select { min-height: 38px; padding: 6px 30px 6px 10px; font-size: 13px; }
+    .student-hint { font-size: 10.5px; }
     .unit-chips { gap: 3px; }
     .unit-chip { min-height: 26px; padding: 2px 8px; font-size: 11.5px; }
     .unit-count { font-size: 11px; }
@@ -1164,10 +1172,6 @@
       </header>
 
       <section class="controls is-idle" aria-label="身份与游戏操作">
-        <div class="identity-group">
-          <span class="control-label" id="studentLabel">🙋 我的名字</span>
-          <select id="studentSelect" class="student-select" aria-labelledby="studentLabel" title="选自己的学号和名字，错题和成绩会记给老师"></select>
-        </div>
         <div class="action-group">
           <button type="button" class="btn btn-primary" id="startBtn">▶ 开始游戏</button>
           <button type="button" class="btn btn-ghost" id="pauseBtn" disabled>⏸ 暂停</button>
@@ -1204,6 +1208,13 @@
               <span class="chip chip-warn">⌛ 漏点 -5 分</span>
             </div>
             <div class="welcome-options">
+              <div class="option-row option-row-student">
+                <div class="student-head">
+                  <span class="option-label" id="studentLabel">🙋 我的名字</span>
+                  <span class="student-hint">先选自己，成绩才会记给老师</span>
+                </div>
+                <select id="studentSelect" class="student-select" aria-labelledby="studentLabel" autocomplete="off" title="选自己的学号和名字，错题和成绩会记给老师"></select>
+              </div>
               <div class="option-row">
                 <span class="option-label" id="modeLabel">🎯 玩法</span>
                 <div class="segmented mode-seg" role="group" aria-labelledby="modeLabel">
@@ -2324,7 +2335,7 @@
     const paused = state.mode === 'paused';
     const over = state.mode === 'over';
 
-    // 顶栏一排两用：开局前只放「我的名字」，开局后换成操作按钮（开始游戏在开始页有，不重复）
+    // 顶栏一排两用：开局后换成操作按钮；名字选择已移到开始卡片内部，避免被遮罩压住
     controlsEl.classList.toggle('is-idle', idle);
 
     pauseBtn.disabled = !(playing || paused);
